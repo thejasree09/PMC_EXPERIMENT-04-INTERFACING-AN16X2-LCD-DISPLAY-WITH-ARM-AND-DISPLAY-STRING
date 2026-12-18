@@ -1,6 +1,6 @@
 # EXPERIMENT--04-INTERFACING-AN16X2-LCD-DISPLAY-WITH-ARM AND DISPLAY STRING
-## Name : SUBISKHA K 
-## Roll no : 212224040332
+## Name : THEJA SREE G
+## Roll no : 212224110056
 ## Date of Experiment : 2/09/20206
 ## Aim: To Interface a 16X2 LCD display to ARM controller  , and simulate it in Proteus 
 ## Components required: STM32 CUBE IDE, Proteus 8 simulator .
