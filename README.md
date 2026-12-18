@@ -1,7 +1,7 @@
 # EXPERIMENT--04-INTERFACING-AN16X2-LCD-DISPLAY-WITH-ARM AND DISPLAY STRING
-## Name :
-## Roll no :
-## Date of Experiment :
+## Name : SUBISKHA K 
+## Roll no : 212224040332
+## Date of Experiment : 2/09/20206
 ## Aim: To Interface a 16X2 LCD display to ARM controller  , and simulate it in Proteus 
 ## Components required: STM32 CUBE IDE, Proteus 8 simulator .
 ## Theory 
@@ -31,118 +31,7 @@ Below is the Pinout and Pin Description of 16x2 LCD Module:
 4-bit and 8-bit Mode of LCD:
 
 The LCD can work in two different modes, namely the 4-bit mode and the 8-bit mode. In 4 bit mode we send the data nibble by nibble, first upper nibble and then lower nibble. For those of you who don’t know what a nibble is: a nibble is a group of four bits, so the lower four bits (D0-D3) of a byte form the lower nibble while the upper four bits (D4-D7) of a byte form the higher nibble. This enables us to send 8 bit data.
-
 Whereas in 8 bit mode we can send the 8-bit data directly in one stroke since we use all the 8 data lines.
-
- 8-bit mode is faster and flawless than 4-bit mode. But the major drawback is that it needs 8 data lines connected to the microcontroller. This will make us run out of I/O pins on our MCU, so 4-bit mode is widely used. No control pins are used to set these modes. 
- LCD Commands:
-
-There are some preset commands instructions in LCD, which we need to send to LCD through some microcontroller. Some important command instructions are given below:
-
-Hex Code
-
-Command to LCD Instruction Register
-
-0F
-
-LCD ON, cursor ON
-
-01
-
-Clear display screen
-
-02
-
-Return home
-
-04
-
-Decrement cursor (shift cursor to left)
-
-06
-
-Increment cursor (shift cursor to right)
-
-05
-
-Shift display right
-
-07
-
-Shift display left
-
-0E
-
-Display ON, cursor blinking
-
-80
-
-Force cursor to beginning of first line
-
-C0
-
-Force cursor to beginning of second line
-
-38
-
-2 lines and 5×7 matrix
-
-83
-
-Cursor line 1 position 3
-
-3C
-
-Activate second line
-
-08
-
-Display OFF, cursor OFF
-
-C1
-
-Jump to second line, position 1
-
-OC
-
-Display ON, cursor OFF
-
-C1
-
-Jump to second line, position 1
-
-C2
-
-Jump to second line, position 2
- 
-## Procedure:
- 1. click on STM 32 CUBE IDE, the following screen will appear 
- ![image](https://user-images.githubusercontent.com/36288975/226189166-ac10578c-c059-40e7-8b80-9f84f64bf088.png)
-
- 2. click on FILE, click on new stm 32 project 
- ![image](https://user-images.githubusercontent.com/36288975/226189215-2d13ebfb-507f-44fc-b772-02232e97c0e3.png)
-![image](https://user-images.githubusercontent.com/36288975/226189230-bf2d90dd-9695-4aaf-b2a6-6d66454e81fc.png)
-3. select the target to be programmed  as shown below and click on next 
-
-![image](https://user-images.githubusercontent.com/36288975/226189280-ed5dcf1d-dd8d-43ae-815d-491085f4863b.png)
-
-4.select the program name 
-![image](https://user-images.githubusercontent.com/36288975/226189316-09832a30-4d1a-4d4f-b8ad-2dc28f137711.png)
-
-
-5. corresponding ioc file will be generated automatically 
-![image](https://user-images.githubusercontent.com/36288975/226189378-3abbdee2-0df6-470f-a3cd-79c74e3d3ad8.png)
-
-6.select the appropriate pins as gipo, in or out, USART or required options and configure 
-![image](https://user-images.githubusercontent.com/36288975/226189403-f7179f1a-3eae-4637-826b-ab4ec35ba1e1.png)
-![image](https://user-images.githubusercontent.com/36288975/226189425-2b2414ce-49b3-4b61-a260-c658cb2e4152.png)
-
-
-7.click on cntrl+S , automaticall C program will be generated 
-![image](https://user-images.githubusercontent.com/36288975/226189443-8b43451d-0b14-47e4-a20b-cc09c6ad8458.png)
-![image](https://user-images.githubusercontent.com/36288975/226189450-85ffa969-2ffb-4788-81e5-72d60fdda0f1.png)
-8. edit the program and as per required 
-![image](https://user-images.githubusercontent.com/36288975/226189461-a573e62f-a109-4631-a250-a20925758fe0.png)
 
 9. Add necessary library files of LCD 16x2 , write the program and use project and build  
 
@@ -174,17 +63,48 @@ https://engineeringxpert.com/wp-content/uploads/2022/04/26.png
 
 
 ## STM 32 CUBE PROGRAM :
+```
+#include "main.h" #include "lcd.h"
+
+Lcd_PortType ports[] = {GPIOA,GPIOA,GPIOA,GPIOA}; Lcd_PinType pins[] = {GPIO_PIN_3,GPIO_PIN_2,GPIO_PIN_1,GPIO_PIN_0}; Lcd_HandleTypeDef lcd;
+
+void SystemClock_Config(void); static void MX_GPIO_Init(void);
+
+void lcd_display(void);
+
+int main(void) {
+
+HAL_Init();
+
+SystemClock_Config();
+
+MX_GPIO_Init(); lcd = Lcd_create(ports,pins,GPIOB,GPIO_PIN_0,GPIOB,GPIO_PIN_1,LCD_4_BIT_MODE);
+
+while (1) {
+
+lcd_display();
+} } void lcd_display(){
+
+  Lcd_cursor(&lcd,0,1);
+  Lcd_string(&lcd,"DHANAAAKHAASH S.T \n");
+  Lcd_cursor(&lcd,1,1);
+  Lcd_string(&lcd,"212224240032\n");
+}
+```
 
 
 
 
 ## Output screen shots of proteus  :
- 
- 
+
+<img width="1774" height="919" alt="630896821-e3d0b4c5-051d-4095-a192-0e4d854f639b" src="https://github.com/user-attachments/assets/aa5de9a4-e43d-4fb9-b999-3e8bb50e2c6d" />
+
+ <img width="1687" height="932" alt="630918594-234c4747-4def-46a2-9c6f-f42f1db9c936" src="https://github.com/user-attachments/assets/9d8e1562-9b8c-4ba3-98ae-fa563215cb78" />
+
  ## CIRCUIT DIAGRAM (EXPORT THE GRAPHICS TO PDF AND ADD THE SCREEN SHOT HERE): 
  
- 
+<img width="1518" height="1036" alt="630918758-87593e33-fb6c-4b09-9573-3c1bcd6119a3" src="https://github.com/user-attachments/assets/59a8d1eb-c02c-48d0-b1b9-40b56f947190" />
+
+
 ## Result :
 Interfacing a lcd display with ARM microcontroller are simulated in proteus and the results are verified.
-
-
